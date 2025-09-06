@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management</title>
+
+    <link rel="stylesheet" href="css/productmanagement/product-management.css">
+    <!--<link rel="stylesheet" href="../css/product-management.css">--> 
+
+    
+
+    <link rel="stylesheet" href="css/globalcss/Layout.css">
+
+    <script src="js/jslibrary/jquery-3.7.1.min.js"></script>
+    <link href="js/jslibrary/DataTables/datatables.css" rel="stylesheet">
+    <script src="js/jslibrary/DataTables/datatables.js"></script>
+    
+    <link rel="stylesheet" href="css/globalcss/fontStyles.css">
+
+    <script src="https://kit.fontawesome.com/1e82dbf5a7.js" crossorigin="anonymous"></script>
+    
+</head>
+<body>
+    <div class=" grid-layout">
+        <!---------------------------left-side------------------------------------------>
+        <div class="left-side-div left-side-section" id="left-side-div">
+            <div class="header" style="padding-top: 5px;"> 
+                <h1>Product Management</h1>
+                <!------close side bar icon-->
+                <h1 style="padding-right: 40px;cursor: pointer;" onclick="closeSideBar('left-side-div','right-main')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="close-btn-styles" height="30" width="30" viewBox="0 0 384 512">
+                        <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                        <path fill="#000" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+                </h1>
+                
+            </div>
+            <!-------------------navigation options------------------->
+            <div class="options"> 
+                <button class="dashboard-btn-fonts onclicked-color"  onclick="showSection('view-products-section','View-Products')" id="View-Products"  >
+                    <svg xmlns="http://www.w3.org/2000/svg" height="25" width="20" viewBox="0 0 640 640">
+                        <path fill="#f0eeeeff" d="M320 96C239.2 96 174.5 132.8 127.4 176.6C80.6 220.1 49.3 272 34.4 307.7C31.1 315.6 31.1 324.4 34.4 332.3C49.3 368 80.6 420 127.4 463.4C174.5 507.1 239.2 544 320 544C400.8 544 465.5 507.2 512.6 463.4C559.4 419.9 590.7 368 605.6 332.3C608.9 324.4 608.9 315.6 605.6 307.7C590.7 272 559.4 220 512.6 176.6C465.5 132.9 400.8 96 320 96zM176 320C176 240.5 240.5 176 320 176C399.5 176 464 240.5 464 320C464 399.5 399.5 464 320 464C240.5 464 176 399.5 176 320zM320 256C320 291.3 291.3 320 256 320C244.5 320 233.7 317 224.3 311.6C223.3 322.5 224.2 333.7 227.2 344.8C240.9 396 293.6 426.4 344.8 412.7C396 399 426.4 346.3 412.7 295.1C400.5 249.4 357.2 220.3 311.6 224.3C316.9 233.6 320 244.4 320 256z"/>
+                    </svg>
+                    <span>View Products</span>
+                </button>
+                <!--
+                <button class="option dashboard-btn-fonts onclicked-color" onclick="showSection('add-products-section','Add-Products')" id="Add-Products">
+                   <i class="fa-solid fa-plus fa-lg" style="color: #f4f5f6;"></i>
+                    <span >Add Products</span>
+                </button> -->
+                <button class="dashboard-btn-fonts"  >
+                    <svg xmlns="http://www.w3.org/2000/svg" height="25" width="15"  viewBox="0 0 448 512">
+                        <path fill="#f0eeeeff" d="M135.2 17.7L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-7.2-14.3C307.4 6.8 296.3 0 284.2 0L163.8 0c-12.1 0-23.2 6.8-28.6 17.7zM416 128L32 128 53.2 467c1.6 25.3 22.6 45 47.9 45l245.8 0c25.3 0 46.3-19.7 47.9-45L416 128z"/>
+                    </svg>
+                    <span style="font-size: 13px;">Generic Management</span>
+                </button>
+                <button class="dashboard-btn-fonts"  >
+                    <svg xmlns="http://www.w3.org/2000/svg" height="25" width="15"  viewBox="0 0 448 512">
+                        <path fill="#f0eeeeff" d="M135.2 17.7L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-7.2-14.3C307.4 6.8 296.3 0 284.2 0L163.8 0c-12.1 0-23.2 6.8-28.6 17.7zM416 128L32 128 53.2 467c1.6 25.3 22.6 45 47.9 45l245.8 0c25.3 0 46.3-19.7 47.9-45L416 128z"/>
+                    </svg>
+                    <span style="font-size: 13px;">Catagory Management</span>
+                </button>
+                <button class="dashboard-btn-fonts"  >
+                    <svg xmlns="http://www.w3.org/2000/svg" height="25" width="15"  viewBox="0 0 448 512">
+                        <path fill="#f0eeeeff" d="M135.2 17.7L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-7.2-14.3C307.4 6.8 296.3 0 284.2 0L163.8 0c-12.1 0-23.2 6.8-28.6 17.7zM416 128L32 128 53.2 467c1.6 25.3 22.6 45 47.9 45l245.8 0c25.3 0 46.3-19.7 47.9-45L416 128z"/>
+                    </svg>
+                    <span style="font-size: 13px;">Location Management</span>
+                </button>
+                <button class="dashboard-btn-fonts"  >
+                    <svg xmlns="http://www.w3.org/2000/svg" height="25" width="15"  viewBox="0 0 448 512">
+                        <path fill="#f0eeeeff" d="M135.2 17.7L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-7.2-14.3C307.4 6.8 296.3 0 284.2 0L163.8 0c-12.1 0-23.2 6.8-28.6 17.7zM416 128L32 128 53.2 467c1.6 25.3 22.6 45 47.9 45l245.8 0c25.3 0 46.3-19.7 47.9-45L416 128z"/>
+                    </svg>
+                    <span style="font-size: 13px;">Deleted Products</span>
+                </button>
+
+                <button class="dashboard-btn-fonts">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="25" width="17.5" viewBox="0 0 448 512">
+                        <path fill="#ffffff" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/>
+                    </svg>
+                    <a href="../../Dashboard Front-End/public/dashboard.html">Dashboard</a>
+                </button>
+            </div>
+            
+        </div>
+
+
+        <!---------------------------right-side---------------------------------------------------->
+        <div class="right-side-section-main" id="right-main" style="margin-top: 0px;">
+                <div id="menu-icon" onclick="showSidebar('left-side-div','right-main')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="menu-icon-styles"  height="50" width="40" viewBox="0 0 448 512"><path fill="#0e0" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg>
+                </div>
+                <div class="section active" id="view-products-section" style="padding-top: 0;">
+                    
+                    <div class="title-header">
+                        <div class="logout-section">
+                            <button onclick="saveProduct()">post request send</button>
+                        <a href="">logout</a>
+                    </div>
+                        <h1>
+                            View Products
+                        </h1> 
+                    </div>
+                   <!---------------add new Products buttons------------>
+                    <div class="btn-container">
+                        <button id="over" class="product-add-btn add-btn" onclick="openProductsListingForm('add-products-section')">+ add a new Product</button>
+                    </div>
+                    <!---------------Products info table---------------------------------->
+                    <div class="table-container">
+                            <table id="product-table" >
+                            <thead style="background-color: #070707;color: #ffffff;border-radius: 5px;font-size: 12px;">
+                                <tr >
+                                        <th>ProdID</th>
+                                        <th >Name</th>
+                                        <th>Location</th>
+                                        <th>Generic</th>
+                                        <th>Company</th>
+                                        <th>Supplier</th>
+                                        <th>Catagory</th>
+                                        <th>CurrentStocks</th>
+                                        <th>Opt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-Products" style="overflow: auto;font-size: 12px;">
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-------------------------------View Product Details Modal----------------------------------->
+                    <div class="View-Product-Details bg-for-overlay" style="display: none;" id="view-product-details" >
+                        <div class="main-section" >
+                            <div class="header" style="display: flex;justify-content: space-between;">
+                                <h2 id="view-product-model-product-name">product name</h2>
+                                <h2 onclick="closeViewProductModal('view-product-details')">X</h2>
+                            </div>
+                            <div class="detail-section">
+                                    <div class="">
+                                        <h3>ID: <span id="view-product-model-ID">0001</span> </h3>
+                                    </div>
+                                    <div class="">
+                                        <h3>Supplier: <span id="view-product-model-Supplier">New Loyed</span></h3>
+                                    </div>
+                                    <div class="">
+                                        <h3>Comapny: <span id="view-product-model-Comapny">0001</span></h3>
+                                    </div>
+                                    <div class="">
+                                        <h3>Expiry: <span id="view-product-model-Expiry">2024-05-10</span></h3>
+                                    </div>
+
+                                    <div class="">
+                                        <h3>Generic: <span id="view-product-model-Generic">Paracetamol</span></h3>
+                                    </div>
+                                    <div class="">
+                                        <h3>Catagory: <span id="view-product-model-Catagory">Drug</span></h3>
+                                    </div>
+                                    <div class="">
+                                        <h3>Cost Rs.: <span id="view-product-model-Cost">10</span></h3>
+                                    </div>
+                                    <div class="">
+                                        <h3>Retail Rs.: <span id="view-product-model-Retail">12</span></h3>
+                                    </div>
+                                    <div class="">
+                                        <h3>Margin: <span id="view-product-model-Margin">2</span></h3>
+                                    </div>
+                                    <div class="">
+                                        <h3>CurrentStocks: <span id="view-product-model-CurrentStocks">20 tabs</span></h3>
+                                    </div>
+                            </div>
+                            <div class="operation-buttons" id="operation-btn-indicator">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>    
+                  <!---------------------------Add-products------------------------------------------>
+                <div class="bg-for-overlay hidden-toast" id="add-products-section">
+                    <div class="extra-bg-white-section "  >
+                        <div class="header" >
+                            <h1 style="text-align: center;">Add a Product</h1>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="form-close-button" onclick="closeProductAddForm('add-products-section')" height="30" width="30" viewBox="0 0 384 512">
+                                    <path fill="#fff" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/>
+                            </svg>
+                           
+                        </div>
+                        <div class="" id="add-products-section" >
+                            <div class="form-container" id="f">
+                                <form action="" method="post">
+                                    <div class="product-section-1">
+                                            <!-----ID and Barcode--->
+                                            
+                                                <div class="product-info">
+                                                    <label for="prod-id">ProductID:</label>
+                                                    <input type="text"  name="prod-id" id="prod-id">
+                                                    <img src="" alt="" >
+                                                </div>
+                                                <!----
+                                                <div class="product-info" style="display: flex;flex-direction: row-reverse;justify-content:space-between;">
+                                                    <div class="view-photo" style="width: 60%;height: 20px;" id="prod-photo">
+                                                        <img id="priview-photo" alt="" class="image-big-on-hover" >
+                                                    </div>
+                                                    <div class="" style="width: 40%;">
+                                                        <label for="itemphoto">Photo:</label>
+                                                        <input type="file" name="" id="item-photo" accept="images/*">
+                                                    </div>
+                                                    
+                                                </div>----->
+                                           
+                                            <!-------Product name -------->
+                                            <div class="product-info">
+                                                <label for="product-name">Name:</label>
+                                                <input type="text" autocomplete="off" name="product-name" id="product-name" onkeyup="validateProductName(this)">
+                                            </div>
+                                            <!-------brand-------->
+                                            <div class="product-info">
+                                                <div class="Generic">
+                                                    <label for="generic">Generic:</label>
+
+                                                    <input list="generic-select-list" autocomplete="off" name="generic" id="generic">
+                                                    <datalist id="generic-select-list">
+                                                        <option value="-----select Company------" >
+                                                        <option value="Paracetamol" >
+                                                        <option value="Omeprazole" >
+                                                        <option value="Nicorandil" >
+                                                        <option value="Cardiprin" >
+                                                    </datalist>
+                                                </div>
+                                            </div>
+                                            <!-------company and supplier-------->
+                                            
+                                                <div class="product-info">
+                                                    <label for="company">Company</label>
+                                                    <input list="select-list" autocomplete="off" name="company" id="company">
+                                                    <datalist id="select-list">
+                                                        <option value="-----select Company------" >
+                                                        <option value="DER" >
+                                                        <option value="GGG" >
+                                                        <option value="df" >
+                                                        <option value="dfd" >
+                                                    </datalist>
+                                                </div>
+                                                <div class="product-info">
+                                                    <label for="supplier">Supplier</label>
+                                                    <select name="" id="supplier-select-list">
+                                                        <option value="" selected>--select---</option>
+                                                    </select>
+                                                   
+                                                </div>
+                                            
+                                            <!-------catagory and expire-------->
+                                            
+                                                <div class="product-info">
+                                                    <label for="catagory">Catagory:</label>
+                                                    <Select id="catagory">
+                                                        <option selected>--select--</option>
+                                                        <option value="Groccey">Groccey</option>
+                                                        <option value="Drugs">Drugs</option>
+                                                    </Select>
+                                                </div>
+                                                
+                                           
+                                    
+                                            <!-------pack size-------->
+                                            <div class="product-info">
+                                                
+                                                    <label for="Pack Size">Pack Size</label>
+                                                    <input type="text" autocomplete="off" name="pack-size" id="pack-size" value="1">
+                                               
+                        
+                                            </div>
+                                                
+                                    
+                                            <!-------Location-------->
+                                            <div class="product-info">
+                                                <label for="Location">Location</label>
+                                                <input list="location-code" autocomplete="off" name="Location" id="Location">
+                                                <datalist id="location-code">
+                                                    <option value="A-1">A-1</option>
+                                                    <option value="A-2">A-2</option>
+                                                    <option value="A-3">A-3</option>
+                                                    <option value="A-4">A-4</option>
+                                                    <option value="A-5">A-5</option>
+                                                    <option value="A-6">A-6</option>
+                                                </datalist>
+                                            </div>
+                                    </div>
+                                    <hr>
+                                    <div class="product-section-2">
+                                            <!-------------------------stock-details--------------------------->
+                                        <div class="stock-details">
+                                            <div class="header">
+                                                <h2>Stock details</h2>
+                                            </div>
+                                            <div class="table-content">
+                                                
+                                                <table id="current-stock-details-table">
+                                                    <thead class="table-thead-bg-color"> 
+                                                        <tr>
+                                                        <th>BatchID</th>
+                                                        <th>stock_Id</th>
+                                                        <th>GRN_Id</th>
+                                                        <th>Quantity</th>
+                                                        <th>Retail Rs</th>
+                                                        <th>Cost Rs</th>
+                                                        <th>Margin%</th>
+                                                        <th>Margin Rs.</th>
+                                                        <th>Discount%</th>
+                                                        <th>Discount Rs.</th>
+                                                        <th>Expiry</th>
+                                                        <th>Opt</th>
+                                                        </tr>
+                                                        
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>1</td>
+                                                            
+                                                            <td>01</td>
+                                                            <td>1522</td>
+                                                            <td>1232</td> 
+                                                            <td>10</td>                                   
+                                                            <td>2.36</td>
+                                                            <td>15%</td>
+                                                            <td>5</td>
+                                                            <td>0%</td>
+                                                            <td>0</td>
+                                                            <td>2024-12-12</td>
+                                                            <td class="optt">
+                                                                <button>Edit</button>
+                                                                <button>Delete</button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>1</td>
+                                                          
+                                                            <td>01</td>
+                                                            <td>1522</td>
+                                                            <td>1232</td>  
+                                                             <td>10</td>                                   
+                                                            <td>2.36</td>
+                                                            <td>15%</td>
+                                                            <td>5</td>
+                                                            <td>0%</td>
+                                                            <td>0</td>
+                                                            <td>2024-12-12</td>
+                                                            <td class="optt">
+                                                                <button>Edit</button>
+                                                                <button>Delete</button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>1</td>
+                                                       
+                                                            <td>01</td>
+                                                            <td>1522</td>
+                                                            <td>1232</td>  
+                                                             <td>10</td>                                   
+                                                            <td>2.36</td>
+                                                            <td>15%</td>
+                                                            <td>5</td>
+                                                            <td>0%</td>
+                                                            <td>0</td>
+                                                            <td>2024-12-12</td>
+                                                            <td class="optt">
+                                                                <button>Edit</button>
+                                                                <button>Delete</button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>1</td>
+                                                           
+                                                            <td>01</td>
+                                                            <td>1522</td>
+                                                            <td>1232</td> 
+                                                             <td>10</td>                                    
+                                                            <td>2.36</td>
+                                                            <td>15%</td>
+                                                            <td>5</td>
+                                                            <td>0%</td>
+                                                            <td>0</td>
+                                                            <td>2024-12-12</td>
+                                                            <td class="optt">
+                                                                <button>Edit</button>
+                                                                <button>Delete</button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="details-update-here">
+                                                
+                                                <div class="detail-box-row-2">
+                                                   <!--cost------>
+                                                    <div class="cost">
+                                                        <label for="cost">Cost Rs.</label>
+                                                        <input type="text" name="cost" id="cost" value="0">
+                                                    </div>
+
+                                                    <!--retail------>
+                                                    <div class="Retail">
+                                                        <label for="retail">Retail Rs.</label>
+                                                        <input type="text" name="retail" id="retail" value="0">
+                                                    </div>
+                                                   
+                                                    <!------margin-percentage and margin-rs--------->
+                                                    
+                                                    <div class="margin-percentage">
+                                                        <label for="margin-percent">Margin %</label>
+                                                        <input type="text" name="margin-percent" id="margin-percent" value="0">
+                                                    </div>
+                                                     <!------margin-rs--------->
+                                                    <div class="margin-rs">
+                                                        <label for="margin-rs">Margin Rs.</label>
+                                                        <input type="text" name="margin-rs" id="margin-rs"  value="0" >
+                                                    </div>
+                                                   
+                                                 <!-------discount-percentage and discount-amount--------->
+                                                    <div class="discount-percent">
+                                                        <label for="Discount-percent">Discount%:</label>
+                                                        <input type="text" name="Discount-percent" id="Discount-percent" value="0">
+                                                    </div>
+
+                                                    <!-------discount-amount--------->
+                                                    <div class="discount-amount">
+                                                        <label for="discount-amount-set">Disc. Rs.</label>
+                                                        <input type="text" name="Discount-amount" id="discount-amount-set" value="0">
+                                                    </div>
+                                                    <!----Quantity--> 
+                                                    <div class="Quantity">
+                                                        <label for="">Quantity</label>
+                                                        <input type="text" name="" id="">
+                                                    </div>
+                                                    <div class="Expiry">
+                                                        <label for="">Expiry</label>
+                                                      <!---<input type="date" name="" id="" onkeydown="return false"> disabled the typing of date -->
+                                                        <input type="date" name="" id="expire-date-set" onkeydown="return false" >
+                                                    </div>
+                                                    <div class="GRN_ID">
+                                                        <label for="">GRN_ID</label>
+                                                        <input type="text" name="" id="" readonly value="10">
+                                                    </div>
+                                                    <div class="stock_Id">
+                                                        <label for="">stock_Id</label>
+                                                        <input type="text" name="" id="" readonly value="10">
+                                                    </div>
+                                                </div>
+                                                <div class="detail-box-row-3">
+                                                    <button class="delete-btn">Delete</button>
+                                                    <button class="update-btn">Update</button>
+                                                    <button class="stock-history">Stock history</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </form>
+                                
+                            </div>
+                            <!-----------------------------crud -operation------------------------------------>
+                            <div class="crud-operation-box">
+                                
+                                    
+                                    <button id="SaveBtn" class="saved-btn">
+                                        <img src="" alt="">
+                                        Save
+                                    </button>
+                                     <button class="delete-btn">
+                                        <img src="" alt="">
+                                        Delete
+                                    </button>
+                                    <button class="print-btn">
+                                        <img src="" alt="">
+                                        Report
+                                    </button>
+                              
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+        </div>
+
+    </div>
+    <script>
+        
+    let cost = document.getElementById("cost");
+    let marginPercent = document.getElementById("margin-percent");
+    let marginRs = document.getElementById("margin-rs");
+    let retail = document.getElementById("retail");
+
+    const calc=()=>{
+        const costPrice = parseFloat(cost.value) || 0;
+        const retailPrice = parseFloat(retail.value) || 0;
+
+        marginRs.value = retailPrice -costPrice;
+        marginPercent.value = ((retailPrice -costPrice)/costPrice)*100;
+        console.log(marginRs);
+    }
+    cost.addEventListener("input",calc);
+   retail.addEventListener("input",calc);
+
+   const fileinp = document.getElementById("item-photo");
+   const priview = document.getElementById("priview-photo");
+
+   
+
+   fileinp.addEventListener('change',()=>{
+        const file = fileinp.files[0]
+
+        if (file) {
+            const fileReader = new FileReader();
+
+            fileReader.onload=e=>{
+                priview.src = e.target.result;
+
+                priview.style.display="block";
+                priview.style.width="70px"
+                priview.style.height="70px";
+            }
+            fileReader.readAsDataURL(file)
+        }
+   })
+   //container.innerHTML=`<img src=${}`
+   
+const viewBig=(element)=>{
+  document.getElementById(element).classList.add("image-big-on-hover");
+  
+}
+let date = new Date();
+document.getElementById("expire-date-set").min = `${date.getFullYear()}-0${date.getMonth()+1}-0${date.getDate()+1}`
+console.log(`${date.getFullYear()}-${date.getMonth()+1 < 10 ?? "0"}${date.getMonth()+1}-${date.getDate()+1 < 10 ?? "0"}${date.getDate()+1}`);
+
+    </script>
+    <script src="js/productmanagement/ProductManagementMain.js"></script>
+    <script src="js/productmanagement/Classes/ProductManageClass.js"></script>
+    <script src="js/productmanagement/ProductValidation.js"></script>
+
+    <script src="js/productmanagement/api.js"></script>
+</body>
+</html> 
